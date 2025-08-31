@@ -1,0 +1,13 @@
+# Dire à Nginx de rediriger le trafic entrant vers Apache sur localhost:8080
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+data:
+  default.conf: |
+    server {
+        listen 80;
+        location / {
+            proxy_pass http://127.0.0.1:8080;
+        }
+    }
